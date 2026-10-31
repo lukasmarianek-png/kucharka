@@ -274,3 +274,7 @@ li.got .n,li.got .q{color:var(--ink-3);text-decoration:line-through}
 .csi li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.3}
 .csi li:first-child{border-top:0}
 .csi li b{min-width:88px;font-variant-numeric:tabular-nums;flex:none}
+.section-h h2 .small{font-family:var(--sans);font-weight:600}
+.sortsel{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 8px 0 10px;height:36px;color:var(--ink-2)}
+.sortsel svg{width:16px;height:16px}
+.sortsel select{border:0;background:none;font-weight:600;font-size:13.5px;color:var(--ink);outline:none;max-width:170px}

@@ -100,8 +100,29 @@ function askWho(then) {
 }
 
 /* ---------- photos ---------- */
+/* sdílený stav na serveru: vlastní fotky a záznamy „uvařeno“ */
+let remote = store.get('remote', { photos: {}, cooked: {} });
+let remoteOk = false;
+async function api(path, opts = {}) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), opts.timeout || 8000);
+  try { const res = await fetch('/api/' + path, Object.assign({ cache: 'no-store', signal: ctl.signal }, opts)); if (!res.ok) throw new Error(res.status); return res; }
+  finally { clearTimeout(t); }
+}
+async function loadRemote() {
+  try { const d = await (await api('state', { timeout: 6000 })).json(); remote = { photos: d.photos || {}, cooked: d.cooked || {} }; remoteOk = true; store.set('remote', remote); } catch {}
+}
+const hasOwnPhoto = id => !!(remote.photos[id] || photoCache[id]);
+const ownPhotoSrc = id => remote.photos[id] ? `/api/photo/${id}?v=${encodeURIComponent(remote.photos[id])}` : photoCache[id];
+function cookCount(r) { return Math.max((r.cookedSeed || 0) + ((remote.cooked[r.id] || {}).n || 0), st.cooked(r.id).length); }
+function lastCooked(r) { const a = (remote.cooked[r.id] || {}).last || '', l = st.cooked(r.id); const b = l[l.length - 1] || ''; return (a > b ? a : b) || r.cookedSeedLast || ''; }
+async function uploadPhoto(id, dataUrl) {
+  const blob = await (await fetch(dataUrl)).blob();
+  const res = await api('photo/' + id, { method: 'PUT', body: blob, headers: { 'content-type': 'image/jpeg', 'x-who': encodeURIComponent(me || '') }, timeout: 30000 });
+  const { v } = await res.json(); remote.photos[id] = v; store.set('remote', remote);
+}
+
 function photoHTML(r, extra = '') {
-  const own = photoCache[r.id];
+  const own = hasOwnPhoto(r.id) ? ownPhotoSrc(r.id) : '';
   const src = own || (r.photo && r.photo.src) || '';
   const hue = [...r.id].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
   return `<div class="ph ${extra} ${src ? '' : 'noimg'}" style="background:linear-gradient(135deg,hsl(${hue} 45% 62%),hsl(${(hue + 40) % 360} 50% 45%))">
@@ -115,9 +136,11 @@ function pickPhoto(r) {
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
   inp.onchange = async () => {
     const f = inp.files[0]; if (!f) return;
+    toast('Nahrávám fotku…');
     const url = await resize(f, 1400);
-    photoCache[r.id] = url; await idb.set(r.id, url);
-    toast('Fotka uložená v tomhle telefonu'); render();
+    try { await uploadPhoto(r.id, url); delete photoCache[r.id]; await idb.del(r.id); toast('Fotka uložená, uvidí ji všichni'); }
+    catch { photoCache[r.id] = url; await idb.set(r.id, url); toast('Nepodařilo se nahrát, fotka je zatím jen v tomhle telefonu'); }
+    render(true);
   };
   inp.click();
 }
@@ -254,6 +277,14 @@ const FILTERS = [
   ['trouba', 'Trouba', r => r.equipment.includes('trouba')]
 ];
 let filter = store.get('filter', 'vse'), query = '';
+const SORTS = [['vareni', 'Nejčastěji vařené'], ['nove', 'Nejnovější'], ['abc', 'Podle abecedy']];
+let sortBy = store.get('sort', 'vareni');
+function sortList(list) {
+  const byNew = (a, b) => (b.updated || '').localeCompare(a.updated || '');
+  if (sortBy === 'abc') return [...list].sort((a, b) => a.title.localeCompare(b.title, 'cs'));
+  if (sortBy === 'nove') return [...list].sort(byNew);
+  return [...list].sort((a, b) => (cookCount(b) - cookCount(a)) || (lastCooked(b).localeCompare(lastCooked(a))) || ((b.kidsLiked ? 1 : 0) - (a.kidsLiked ? 1 : 0)) || byNew(a, b));
+}
 
 function card(r) {
   const cooked = st.cooked(r.id), rt = st.ratings(r.id);
@@ -266,14 +297,14 @@ function card(r) {
     ${photoHTML(r)}
     ${pills.length ? `<div class="badge-corner">${pills.join('')}</div>` : ''}
     <div class="body"><h3>${esc(r.title)}</h3>
-      <div class="meta">${ico('clock')}${fmtTime(r.time)}${cooked.length ? ` · ${cooked.length}× vařeno` : ''}${ups ? ` · ${ups}${ico('thumb')}` : ''}</div>
+      <div class="meta">${ico('clock')}${fmtTime(r.time)}${cookCount(r) ? ` · ${cookCount(r)}× vařeno` : ''}${ups ? ` · ${ups}${ico('thumb')}` : ''}</div>
     </div></a>`;
 }
 
 function viewHome() {
   const f = FILTERS.find(x => x[0] === filter) || FILTERS[0];
   const q = query.trim().toLowerCase();
-  const list = R.filter(f[2]).filter(r => !q || (r.title + ' ' + r.subtitle + ' ' + r.ingredients.map(i => i.n).join(' ')).toLowerCase().includes(q));
+  const list = sortList(R.filter(f[2]).filter(r => !q || (r.title + ' ' + r.subtitle + ' ' + r.ingredients.map(i => i.n).join(' ')).toLowerCase().includes(q)));
   const recent = [...R].sort((a, b) => (b.updated || '').localeCompare(a.updated || ''))[0];
   const showFeature = filter === 'vse' && !q;
   app.innerHTML = `<div class="wrap">
@@ -285,13 +316,15 @@ function viewHome() {
     <div class="chips" role="toolbar">${FILTERS.map(x => `<button class="chip" data-f="${x[0]}" aria-pressed="${x[0] === filter}">${x[1]}</button>`).join('')}</div>
     ${showFeature ? `<div class="section-h"><h2>Naposledy přidané</h2></div>
       <a class="feature" href="#/r/${recent.id}">${photoHTML(recent)}<div class="ov"><small>${esc(recent.category)} · ${fmtTime(recent.time)}</small><h2>${esc(recent.title)}</h2><p>${esc(recent.subtitle)}</p></div></a>` : ''}
-    <div class="section-h"><h2>${q ? 'Výsledky' : f[1] === 'Vše' ? 'Všechny recepty' : f[1]}</h2><span class="muted">${list.length}</span></div>
+    <div class="section-h"><h2>${q ? 'Výsledky' : f[1] === 'Vše' ? 'Všechny recepty' : f[1]} <span class="muted small">${list.length}</span></h2>
+      <label class="sortsel">${ico('list')}<select id="sortSel" aria-label="Řazení">${SORTS.map(x => `<option value="${x[0]}" ${x[0] === sortBy ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label></div>
     ${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty">${ico('search')}<p>Nic takového tu zatím není.</p></div>`}
   </div>`;
   $('#meBtn').onclick = () => askWho();
   const qi = $('#q');
   qi.oninput = () => { query = qi.value; const pos = qi.selectionStart; viewHome(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
   $$('.chip').forEach(c => c.onclick = () => { filter = c.dataset.f; store.set('filter', filter); viewHome(); });
+  $('#sortSel').onchange = e => { sortBy = e.target.value; store.set('sort', sortBy); viewHome(); };
 }
 
 function ingsHTML(r, ratio, got) {
@@ -356,7 +389,7 @@ function viewRecipe(id) {
 
     ${r.tips && r.tips.length ? `<section class="panel"><div class="panel-h"><h2>Tipy</h2></div><ul class="tips">${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}
 
-    <section class="panel"><div class="panel-h"><h2>Jak to chutnalo?</h2><span class="small muted">${cooked.length ? `Vařeno ${cooked.length}× · naposledy ${fmtDate(cooked[cooked.length - 1])}` : 'Zatím nevařeno'}</span></div>
+    <section class="panel"><div class="panel-h"><h2>Jak to chutnalo?</h2><span class="small muted">${cookCount(r) ? `Vařeno ${cookCount(r)}× · naposledy ${fmtDate(lastCooked(r))}` : 'Zatím nevařeno'}</span></div>
       <div class="rate">${PEOPLE.map(p => `<div class="person"><b>${esc(p)}</b><div class="row">
         <button class="up" data-p="${esc(p)}" data-v="1" aria-pressed="${rt[p] === 1}" aria-label="${esc(p)}: chutnalo">${ico('thumb')}</button>
         <button class="down" data-p="${esc(p)}" data-v="-1" aria-pressed="${rt[p] === -1}" aria-label="${esc(p)}: nechutnalo">${ico('thumb')}</button></div></div>`).join('')}</div>
@@ -377,12 +410,19 @@ function viewRecipe(id) {
   </div>`;
 
   $('#photoBtn').onclick = () => {
-    if (photoCache[id]) openSheet(`<h2>Fotka receptu</h2><p class="muted">Vlastní fotka je uložená jen v tomhle telefonu.</p>
-      <button class="btn primary" id="pNew" style="width:100%;margin-top:10px">${ico('camera')}Vyfotit / vybrat jinou</button>
-      <button class="btn" id="pDel" style="width:100%;margin-top:8px">Vrátit ilustrační foto</button>`, s => {
+    const own = hasOwnPhoto(id);
+    openSheet(`<h2>Fotka receptu</h2><p class="muted">${own ? (remote.photos[id] ? 'Teď je tu vaše fotka, vidí ji všichni.' : 'Vaše fotka je zatím jen v tomhle telefonu.') : 'Teď je tu ilustrační fotka z internetu. Vyfoť, jak to vypadá u vás — uvidí ji všichni.'}</p>
+      <button class="btn primary" id="pNew" style="width:100%;margin-top:10px">${ico('camera')}${own ? 'Vyfotit / vybrat jinou' : 'Vyfotit / vybrat fotku'}</button>
+      ${own ? `<button class="btn" id="pDel" style="width:100%;margin-top:8px">${ico('trash')}Smazat a vrátit ilustrační</button>` : ''}`, s => {
       $('#pNew', s).onclick = () => { closeSheet(); pickPhoto(r); };
-      $('#pDel', s).onclick = async () => { delete photoCache[id]; await idb.del(id); closeSheet(); render(); };
-    }); else pickPhoto(r);
+      const del = $('#pDel', s);
+      if (del) del.onclick = async () => {
+        del.disabled = true;
+        try { if (remote.photos[id]) { await api('photo/' + id, { method: 'DELETE' }); delete remote.photos[id]; store.set('remote', remote); } }
+        catch { toast('Bez připojení, zkus to znovu'); del.disabled = false; return; }
+        delete photoCache[id]; await idb.del(id); closeSheet(); toast('Fotka smazaná'); render(true);
+      };
+    });
   };
   $('#sm').onclick = () => { if (n > 1) { st.setServings(id, n - 1); render(true); } };
   $('#sp').onclick = () => { if (n < 40) { st.setServings(id, n + 1); render(true); } };
@@ -429,6 +469,8 @@ function cookedFlow(r) {
     $('#cfOk', s).onclick = () => {
       const fin = () => {
         const c = st.cooked(r.id); c.push(today()); store.set('cooked.' + r.id, c);
+        const rc = remote.cooked[r.id] || (remote.cooked[r.id] = { n: 0, last: '' }); rc.n++; rc.last = today(); store.set('remote', remote);
+        api('cooked/' + r.id, { method: 'POST', body: JSON.stringify({ who: me }), headers: { 'content-type': 'application/json' } }).catch(() => {});
         const txt = $('#cfTxt', s).value.trim();
         if (txt) { const cm = st.comments(r.id); cm.push({ who: me, kind: v === 'Něco nesedělo' ? 'problem' : 'poznamka', text: v + ': ' + txt, date: today() }); store.set('com.' + r.id, cm); }
         send({ typ: 'uvareno', recept: r.id, nazev: r.title, hodnoceni: v, text: txt, verze: r.version, porce: st.servings(r.id) });
@@ -582,8 +624,11 @@ try { stripNetlify(document); new MutationObserver(() => stripNetlify(document))
 
 /* ---------- boot ---------- */
 applyTheme();
-loadOwnPhotos().then(() => {
+Promise.all([loadOwnPhotos(), loadRemote()]).then(() => {
   render();
+  // fotky uložené dřív jen v telefonu nahrát na server, ať je vidí všichni
+  if (remoteOk) Object.keys(photoCache).filter(id => !remote.photos[id]).forEach(id =>
+    uploadPhoto(id, photoCache[id]).then(() => { delete photoCache[id]; idb.del(id); }).catch(() => {}));
   const newOnes = seen ? R.filter(r => isNew(r) || isUpdated(r)) : [];
   if (newOnes.length) toast(newOnes.length === 1 ? `Nové v kuchařce: ${newOnes[0].title}` : `${newOnes.length} nových nebo upravených receptů`);
   if (!seen) markSeen(); else setTimeout(markSeen, 4000);
