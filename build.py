@@ -47,4 +47,8 @@ html = html.replace('<!--APP-->', (SRC / 'app.js').read_text())
     'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
               {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]
 }, ensure_ascii=False, indent=2))
+# vlastní obrázky receptů (src/img -> dist/img)
+import shutil
+if (SRC / 'img').exists():
+    shutil.copytree(SRC / 'img', DIST / 'img', dirs_exist_ok=True)
 print('OK', len(html) // 1024, 'kB')

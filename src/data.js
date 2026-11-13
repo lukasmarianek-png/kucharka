@@ -3,7 +3,7 @@
    Jednotky: g, ml, tbsp, tsp, ks, nebo vlastní text. a:0 = "podle chuti".
    Kroky: i = suroviny použité v kroku (index do ingredients, nebo [index, podíl]). */
 
-window.APP_VERSION = '2026-10-31.1';
+window.APP_VERSION = '2026-11-13.1';
 
 window.KITCHEN = {
  "intro": "Plně vybavená kuchyně. Recepty píšu přímo na tohle vybavení — když něco přibude nebo se něco chová jinak, napiš mi to a doplním.",
@@ -276,6 +276,11 @@ window.RECIPES = [
    "who": "Lukáš",
    "date": "2026-09",
    "text": "Děti snědly dva dny po sobě, zabralo."
+  },
+  {
+   "who": "Lukáš",
+   "date": "2026-11-01",
+   "text": "Uvařeno, povedlo se."
   }
  ],
  "version": 3,
@@ -1991,12 +1996,12 @@ window.RECIPES = [
 {
  "id": "oyakodon",
  "title": "Oyakodon",
- "subtitle": "Kuře s vejcem na rýži. Rýže v papiňáku, kuře s vejcem na pánvi.",
+ "subtitle": "Kuře s vejcem na rýži. Rýže v rýžovaru, kuře s vejcem na pánvi.",
  "category": "Hlavní jídlo",
- "time": 35,
+ "time": 30,
  "servings": 4,
  "equipment": [
-  "papinak",
+  "ryzovar",
   "panev24"
  ],
  "tags": [
@@ -2016,8 +2021,8 @@ window.RECIPES = [
    "u": "g"
   },
   {
-   "n": "voda na rýži",
-   "a": 450,
+   "n": "voda na rýži (nebo po rysku rýžovaru)",
+   "a": 400,
    "u": "ml"
   },
   {
@@ -2063,22 +2068,12 @@ window.RECIPES = [
  ],
  "steps": [
   {
-   "t": "Rýže do papiňáku",
-   "d": "Rýži propláchni 2–3× studenou vodou, až je voda skoro čirá. Dej ji do papiňáku, zalij vodou, zavři a na plném výkonu natlakuj.",
+   "t": "Rýže do rýžovaru",
+   "d": "Rýži propláchni 2–3× studenou vodou, až je voda skoro čirá. Dej ji do rýžovaru, zalij vodou a zapni. Řiď se pípnutím, po dovaření ji nech zavřenou na „udržování“.",
    "i": [
     0,
     1
    ]
-  },
-  {
-   "t": "Rýže pod tlakem",
-   "d": "Jakmile začne syčet ventil, stáhni plotnu na ⅓ výkonu a vař.",
-   "s": 240
-  },
-  {
-   "t": "Rýže dojde sama",
-   "d": "Vypni plotnu a nech tlak klesnout sám, papiňák neotvírej. Rýže zatím dojde. Mezitím pokračuj na pánvi.",
-   "s": 600
   },
   {
    "t": "Omáčka a krájení",
@@ -2122,7 +2117,7 @@ window.RECIPES = [
   },
   {
    "t": "Podávání",
-   "d": "Otevři papiňák a rýži načechrej vidličkou. Rýži dej do misek, navrch kuře s vejcem i se šťávou a posyp nakrájenou jarní cibulkou.",
+   "d": "Rýži načechrej a dej do misek, navrch kuře s vejcem i se šťávou a posyp nakrájenou jarní cibulkou.",
    "i": [
     0,
     9
@@ -2130,20 +2125,25 @@ window.RECIPES = [
   }
  ],
  "tips": [
-  "Rýže moc měkká nebo přichycená? Příště o 50 ml vody méně, nebo o minutu kratší čas pod tlakem.",
+  "Rýži zapni jako první, kuře na pánvi je hotové za čtvrt hodiny a rýžovar ji mezitím udrží teplou.",
   "Stehna jsou lepší než prsa, v omáčce nevyschnou.",
   "Dospělí si můžou přidat chilli nebo pár kapek sójovky na talíři.",
-  "Papiňák s rýží napusť hned vodou, přichycená rýže pak jde dolů sama."
+  "Nádobu rýžovaru napusť hned vodou, přichycená rýže pak jde dolů sama."
  ],
  "notes": [
   {
    "who": "Lukáš, Tomáš, Anička",
    "date": "2026-10-21",
    "text": "Všem třem chutnalo (hodnocení z appky)."
+  },
+  {
+   "who": "Lukáš",
+   "date": "2026-11-07",
+   "text": "Rýže v rýžovaru, ne v papiňáku."
   }
  ],
- "version": 4,
- "updated": "2026-10-31",
+ "version": 5,
+ "updated": "2026-11-13",
  "source": "chat 17. 9. 2026",
  "history": [
   {
@@ -2160,6 +2160,11 @@ window.RECIPES = [
    "v": 4,
    "date": "2026-10-31",
    "text": "Nová verze: rýže v papiňáku, kuře s vejcem na pánvi místo všeho v rýžovaru."
+  },
+  {
+   "v": 5,
+   "date": "2026-11-13",
+   "text": "Rýže zpátky v rýžovaru místo papiňáku, kuře s vejcem dál na pánvi."
   }
  ],
  "kidsLiked": true
@@ -2451,7 +2456,13 @@ window.RECIPES = [
   "Čtvercová forma 20 × 20: špejlí kontroluj už kolem 40. minuty.",
   "Mísu robota a metlu namoč hned."
  ],
- "notes": [],
+ "notes": [
+  {
+   "who": "Lukáš",
+   "date": "2026-11-04",
+   "text": "Uvařeno, povedlo se."
+  }
+ ],
  "version": 2,
  "updated": "2026-10-23",
  "source": "chat 10. 10. 2026",
@@ -4682,10 +4693,10 @@ window.RECIPES = [
 },
 {
  "id": "znojemska",
- "title": "Znojemský guláš z hovězího",
- "subtitle": "Hovězí plec v papiňáku, s okurkami a volským okem. Na dva dny.",
+ "title": "Znojemská pečeně s volským okem",
+ "subtitle": "Hovězí vcelku z papiňáku, krájené na plátky, hnědá omáčka s okurkami. Na dva dny.",
  "category": "Hlavní jídlo",
- "time": 90,
+ "time": 105,
  "servings": 6,
  "equipment": [
   "papinak",
@@ -4694,22 +4705,19 @@ window.RECIPES = [
  ],
  "tags": [
   "papinak",
-  "dvakrat"
+  "dvakrat",
+  "ryze"
  ],
- "photo": {
-  "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Hov%C4%9Bz%C3%AD_gul%C3%A1%C5%A1.JPG?width=900",
-  "page": "https://commons.wikimedia.org/wiki/File:Hov%C4%9Bz%C3%AD_gul%C3%A1%C5%A1.JPG"
- },
- "key": "Okurky a nálev přidej až po otevření papiňáku a zahuštění. Pod tlakem by okurky změkly na hadr a kyselost by se nedala vzít zpátky.",
+ "key": "Hnědou barvu omáčky dělá jen opečení. Maso opékej, dokud nemá tmavou kůrku, a cibuli, dokud není tmavě hnědá. Když spěcháš, omáčka bude šedá.",
  "ingredients": [
   {
-   "n": "hovězí plec nebo kližka, kostky cca 3 cm",
-   "a": 1000,
+   "n": "hovězí kýta nebo plec v celku",
+   "a": 1200,
    "u": "g"
   },
   {
    "n": "cibule (cca 3 velké)",
-   "a": 500,
+   "a": 400,
    "u": "g"
   },
   {
@@ -4718,23 +4726,8 @@ window.RECIPES = [
    "u": "tbsp"
   },
   {
-   "n": "sladká mletá paprika",
-   "a": 1,
-   "u": "tbsp"
-  },
-  {
-   "n": "kmín celý",
-   "a": 1,
-   "u": "tsp"
-  },
-  {
-   "n": "rajčatový protlak",
-   "a": 2,
-   "u": "tbsp"
-  },
-  {
    "n": "sůl",
-   "a": 1.5,
+   "a": 2,
    "u": "tsp"
   },
   {
@@ -4743,8 +4736,23 @@ window.RECIPES = [
    "u": "tsp"
   },
   {
+   "n": "bobkový list",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "nové koření (kuličky)",
+   "a": 4,
+   "u": "ks"
+  },
+  {
+   "n": "celý pepř (kuličky)",
+   "a": 6,
+   "u": "ks"
+  },
+  {
    "n": "voda",
-   "a": 600,
+   "a": 500,
    "u": "ml"
   },
   {
@@ -4781,73 +4789,75 @@ window.RECIPES = [
  "steps": [
   {
    "t": "Příprava",
-   "d": "Maso nakrájej na kostky cca 3 cm, cibuli nadrobno, okurky na tenké nudličky. Nálev z okurek odlij do hrnku.",
+   "d": "Maso osuš papírovou utěrkou, ze všech stran osol a opepři. Cibuli nakrájej nadrobno, okurky na tenké nudličky. Nálev z okurek odlij do hrnku.",
    "i": [
     0,
+    3,
+    4,
     1,
     10,
     11
    ]
   },
   {
-   "t": "Cibule",
-   "d": "V otevřeném papiňáku rozehřej sádlo a na středním stupni restuj cibuli za častého míchání dozlatova.",
-   "s": 900,
+   "t": "Opéct maso",
+   "d": "V otevřeném papiňáku rozpal sádlo a maso opeč ze všech stran do tmavě hnědé kůrky. Neotáčej ho, dokud se samo nepustí ode dna.",
+   "s": 600,
+   "key": true,
    "i": [
     2,
+    0
+   ]
+  },
+  {
+   "t": "Cibule",
+   "d": "Maso vyndej na talíř. Stáhni na střední stupeň a ve výpeku opeč cibuli do tmavě hnědé barvy. Když se začne chytat, přidej lžíci vody a seškrábni dno.",
+   "s": 720,
+   "key": true,
+   "i": [
     1
    ]
   },
   {
-   "t": "Maso",
-   "d": "Přidej maso, sůl a pepř a opékej, dokud nezešedne ze všech stran.",
-   "s": 480,
+   "t": "Zalít a zavřít",
+   "d": "Vrať maso i se šťávou z talíře, přidej bobkový list, nové koření a celý pepř, zalij vodou. Zavři papiňák a na plném výkonu natlakuj.",
    "i": [
     0,
-    6,
-    7
-   ]
-  },
-  {
-   "t": "Paprika mimo plotnu",
-   "d": "Stáhni papiňák z plotny a vmíchej papriku. Na plotně by zhořkla.",
-   "i": [
-    3
-   ]
-  },
-  {
-   "t": "Zalít a zavřít",
-   "d": "Přidej kmín a protlak, zalij vodou a seškrábni připečené kousky ze dna. Zavři papiňák a na plném výkonu natlakuj.",
-   "i": [
-    4,
     5,
+    6,
+    7,
     8
    ]
   },
   {
    "t": "Pod tlakem",
    "d": "Jakmile začne syčet ventil, stáhni plotnu na ⅓ výkonu a vař pod tlakem.",
-   "s": 2700
+   "s": 3600
   },
   {
    "t": "Rýže",
-   "d": "Zatímco je guláš pod tlakem, propláchni rýži a pusť ji v rýžovaru. Řiď se pípnutím.",
+   "d": "Zatímco je maso pod tlakem, propláchni rýži a pusť ji v rýžovaru. Řiď se pípnutím.",
    "i": [
     14
    ]
   },
   {
    "t": "Odpuštění",
-   "d": "Vypni plotnu a nech papiňák samovolně odpustit. Maso dojde a nevytrhne se šťáva.",
+   "d": "Vypni plotnu a nech papiňák samovolně odpustit.",
    "s": 600
   },
   {
    "t": "Kontrola masa",
-   "d": "Otevři a zkus kostku vidličkou. Když klade odpor, zavři a dej dalších 10 minut pod tlakem."
+   "d": "Otevři a zapíchni do masa vidličku. Má jít lehce dovnitř i ven. Když klade odpor, zavři a dej dalších 10 minut pod tlakem."
+  },
+  {
+   "t": "Odpočinek masa",
+   "d": "Maso vyndej na prkénko a přikryj alobalem nebo miskou, ať odpočine. Z omáčky vylov bobkový list a kuličky koření.",
+   "s": 600
   },
   {
    "t": "Zahuštění",
-   "d": "Škrob rozmíchej ve 4 tbsp studené vody, vlij za stálého míchání do guláše a provař bez víka.",
+   "d": "Škrob rozmíchej ve 4 tbsp studené vody, vlij za stálého míchání do omáčky a provař bez víka.",
    "s": 180,
    "i": [
     9
@@ -4857,7 +4867,6 @@ window.RECIPES = [
    "t": "Okurky",
    "d": "Přidej okurky a polovinu nálevu, povař. Ochutnej a podle potřeby přilij zbytek nálevu a dosol.",
    "s": 300,
-   "key": true,
    "i": [
     10,
     [
@@ -4876,22 +4885,718 @@ window.RECIPES = [
    ]
   },
   {
-   "t": "Podávání",
-   "d": "Na talíř rýži, vedle guláš s okurkami a navrch volské oko."
+   "t": "Krájení a podávání",
+   "d": "Maso nakrájej na plátky silné asi 1 cm, vždy napříč vlákny. Na talíř rýži, plátky masa, přelij omáčkou s okurkami a navrch volské oko.",
+   "i": [
+    0,
+    14
+   ]
   }
  ],
  "tips": [
-  "Hovězí plec nebo kližka, ne libové zadní. Řeznicky „na guláš“ je přesně ono.",
-  "Papiňák plň maximálně do ⅔. Pod tlakem se voda skoro neodpařuje, proto jí je méně než v hrnci.",
-  "Vejce smaž čerstvá každý den, ohřáté volské oko je gumové. Na den polovina vajec.",
-  "Rýži uvař jednou na oba dny, druhý den ji ohřej v mikrovlnce s lžící vody pod poklicí.",
-  "Guláš je druhý den lepší. Při ohřevu přilij trochu vody, škrob ho v lednici zahustí.",
-  "Papiňák namoč hned po vylití, připálená cibule pak jde dolů sama. Těsnění opláchni zvlášť."
+  "Kýta, ořech nebo plec v jednom kuse. Kus se musí vejít na dno papiňáku, klidně ho rozpul na dva.",
+  "Krájej napříč vlákny, jinak se plátky trhají a jsou tuhé.",
+  "Zbytek ulož už nakrájený a ponořený v omáčce, druhý den nevyschne.",
+  "Okurky a nálev až po otevření. Pod tlakem by okurky změkly a kyselost by nešla vzít zpátky.",
+  "Vejce smaž čerstvá každý den, na den polovina vajec.",
+  "Papiňák plň maximálně do ⅔ a po vylití hned namoč, připečená cibule pak jde dolů sama."
  ],
  "notes": [],
+ "version": 2,
+ "updated": "2026-11-13",
+ "source": "chat 2. 11. 2026",
+ "history": [
+  {
+   "v": 2,
+   "date": "2026-11-13",
+   "text": "Předěláno z guláše na pravou znojemskou: maso vcelku, hnědá omáčka bez protlaku a papriky."
+  }
+ ]
+},
+{
+ "id": "massaman-kulicky",
+ "title": "Thajské masové kuličky Massaman",
+ "subtitle": "Hovězí kuličky v jemném kokosovém kari s bramborami a arašídy. Neostré.",
+ "category": "Hlavní jídlo",
+ "time": 45,
+ "servings": 4,
+ "equipment": [
+  "wok",
+  "ryzovar"
+ ],
+ "tags": [
+  "dvakrat",
+  "ryze"
+ ],
+ "photo": {
+  "src": "img/massaman-kulicky.jpg",
+  "credit": "Foto: Fit Foodie Lulu"
+ },
+ "key": "Kari pastu orestuj jen v husté kokosové smetaně z vrchu plechovky, dokud se neoddělí olej. Teprve pak přilij zbytek. Bez toho je omáčka plochá.",
+ "ingredients": [
+  {
+   "n": "mleté hovězí (libové)",
+   "a": 500,
+   "u": "g"
+  },
+  {
+   "n": "vejce",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "malá cibule, najemno nastrouhaná",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "stroužky česneku",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "bezlepková strouhanka",
+   "a": 30,
+   "u": "g"
+  },
+  {
+   "n": "sůl",
+   "a": 0.5,
+   "u": "tsp"
+  },
+  {
+   "n": "olej",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "massaman kari pasta (ověř, že je bez lepku)",
+   "a": 3,
+   "u": "tbsp"
+  },
+  {
+   "n": "kokosové mléko (light), plechovka",
+   "a": 400,
+   "u": "ml"
+  },
+  {
+   "n": "voda",
+   "a": 150,
+   "u": "ml"
+  },
+  {
+   "n": "brambory, kostky 2 cm",
+   "a": 400,
+   "u": "g"
+  },
+  {
+   "n": "mrkve, na plátky",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "rybí omáčka (bez pšenice)",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "limetková šťáva",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "pražené arašídy",
+   "a": 30,
+   "u": "g"
+  },
+  {
+   "n": "čerstvý koriandr, nasekaný",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "jasmínová rýže",
+   "a": 250,
+   "u": "g"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Rýže do rýžovaru",
+   "d": "Rýži propláchni a pusť v rýžovaru. Řiď se pípnutím.",
+   "i": [
+    16
+   ]
+  },
+  {
+   "t": "Kuličky",
+   "d": "V míse smíchej maso, vejce, nastrouhanou cibuli, prolisovaný česnek, strouhanku a sůl. Nech 5 minut odpočinout a pak vlhkýma rukama vytvaruj asi 16 kuliček.",
+   "s": 300,
+   "i": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "t": "Opéct kuličky",
+   "d": "Ve woku rozehřej olej a kuličky opeč ze všech stran dozlatova. Nemusí být propečené, dojdou v omáčce. Vyndej je na talíř, wok nemyj.",
+   "s": 360,
+   "i": [
+    6,
+    0
+   ]
+  },
+  {
+   "t": "Orestovat pastu",
+   "d": "Plechovku neprotřepávej. Do woku dej jen hustou smetanu z vrchu a kari pastu, restuj na středním stupni, až se začne oddělovat olej a pasta voní.",
+   "s": 150,
+   "key": true,
+   "i": [
+    7,
+    [
+     8,
+     0.25
+    ]
+   ]
+  },
+  {
+   "t": "Brambory a mrkev",
+   "d": "Přilij zbytek kokosového mléka a vodu, přidej brambory a mrkev. Přiklop a vař na mírném stupni.",
+   "s": 720,
+   "i": [
+    [
+     8,
+     0.75
+    ],
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "t": "Vrátit kuličky",
+   "d": "Vrať kuličky i se šťávou z talíře a vař odkryté, až jsou brambory měkké a omáčka zhoustne. Jednu kuličku rozkroj, nesmí být růžová.",
+   "s": 600,
+   "i": [
+    0
+   ]
+  },
+  {
+   "t": "Dochutit a podávat",
+   "d": "Vmíchej rybí omáčku a limetkovou šťávu, ochutnej. Podávej na rýži, posypané arašídy a koriandrem. Chilli jen zvlášť pro dospělé.",
+   "i": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  }
+ ],
+ "tips": [
+  "Pasty Mae Ploy a Aroy-D bývají bez lepku, složení ale vždycky zkontroluj.",
+  "Massaman pasta není k sehnání? Vezmi červenou kari pastu (o lžíci méně) a přidej špetku skořice a mletého kmínu.",
+  "Bez rýže vychází porce zhruba na 390 kcal a 34 g bílkovin.",
+  "Druhý den je omáčka hustší, při ohřevu přilij trochu vody.",
+  "Wok hned po jídle zalij horkou vodou, kokosová omáčka pak nepřischne."
+ ],
+ "source": "chat 1. 11. 2026",
+ "notes": [],
  "version": 1,
- "updated": "2026-10-31",
- "source": "chat 31. 10. 2026",
+ "updated": "2026-11-13",
+ "history": []
+},
+{
+ "id": "bramboracka",
+ "title": "Bramboračka",
+ "subtitle": "Hustá bramborová polévka s houbami, majoránkou a vaječnou zavářkou.",
+ "category": "Polévka",
+ "time": 70,
+ "servings": 5,
+ "equipment": [
+  "hrnec"
+ ],
+ "tags": [
+  "polevka",
+  "dvakrat",
+  "jedno-nadobi"
+ ],
+ "key": "Majoránku a česnek přidej až po stažení z plotny. Varem ztratí vůni a česnek zhořkne.",
+ "ingredients": [
+  {
+   "n": "brambory",
+   "a": 750,
+   "u": "g"
+  },
+  {
+   "n": "mrkve",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "petržel (kořen)",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "celer",
+   "a": 80,
+   "u": "g"
+  },
+  {
+   "n": "cibule",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "sušené houby",
+   "a": 15,
+   "u": "g"
+  },
+  {
+   "n": "sádlo nebo olej",
+   "a": 2,
+   "u": "tbsp"
+  },
+  {
+   "n": "uzená slanina (volitelně)",
+   "a": 100,
+   "u": "g"
+  },
+  {
+   "n": "voda nebo vývar",
+   "a": 1800,
+   "u": "ml"
+  },
+  {
+   "n": "bobkové listy",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "kuličky pepře",
+   "a": 5,
+   "u": "ks"
+  },
+  {
+   "n": "kmín",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "sůl",
+   "a": 1.5,
+   "u": "tsp"
+  },
+  {
+   "n": "majoránka",
+   "a": 2,
+   "u": "tsp"
+  },
+  {
+   "n": "stroužky česneku",
+   "a": 4,
+   "u": "ks"
+  },
+  {
+   "n": "bezlepková hladká mouka (jen když chceš hustší)",
+   "a": 1.5,
+   "u": "tbsp"
+  },
+  {
+   "n": "vejce (zavářka)",
+   "a": 2,
+   "u": "ks"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Namoč houby",
+   "d": "Houby zalij hrnkem horké vody a nech nabobtnat. Vodu nevylévej, přijde do polévky přes sítko (na dně bývá písek). Mezitím nakrájej zeleninu a brambory na kostky.",
+   "s": 1800,
+   "i": [
+    5
+   ]
+  },
+  {
+   "t": "Osmahni základ",
+   "d": "V hrnci rozehřej sádlo, osmahni cibuli a slaninu nakrájenou na kostičky, přidej mrkev, petržel a celer a krátce opeč.",
+   "s": 300,
+   "i": [
+    6,
+    4,
+    7,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Uvař do měkka",
+   "d": "Přidej brambory, houby i s přecezenou vodou, zalij vodou nebo vývarem, přidej bobkový list, pepř, kmín a sůl. Vař pod pokličkou, až jsou brambory měkké. V papiňáku stačí asi 8 minut pod tlakem.",
+   "s": 1500,
+   "i": [
+    0,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "t": "Zahusti",
+   "d": "Pár brambor rozmačkej vařečkou o stěnu hrnce. Když chceš polévku hustší, opraž mouku nasucho na pánvičce, rozmíchej ji v hrnku studené vody, vlij a provař.",
+   "s": 300,
+   "i": [
+    15
+   ]
+  },
+  {
+   "t": "Zavářka",
+   "d": "Vejce rozšlehej vidličkou. Polévka má jen lehce vřít. Lij vejce tenkým pramínkem a přitom míchej, hned potom stáhni z plotny.",
+   "i": [
+    16
+   ]
+  },
+  {
+   "t": "Dochuť mimo plotnu",
+   "d": "Vmíchej majoránku rozemnutou v dlaních a prolisovaný česnek, ochutnej a dosol. Vylov bobkový list.",
+   "key": true,
+   "i": [
+    13,
+    14,
+    12
+   ]
+  }
+ ],
+ "tips": [
+  "Zavářku dej jen do části, kterou sníte první den. Další dny přidej při ohřevu půl rozšlehaného vejce na talíř.",
+  "Zbytek rychle zchlaď, v lednici vydrží 3–4 dny. Ohřívej jen do prohřátí, nevař znovu.",
+  "Nemraz ji, brambory po rozmrazení zmoučnatí.",
+  "Třetí den do ní nakrájej párek, děti ji vezmou jako nové jídlo.",
+  "Hrnec hned po dojedení napusť vodou, bramborový škrob jinak přischne."
+ ],
+ "source": "chat 9. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-11-13",
+ "history": []
+},
+{
+ "id": "segedinsky-gulas",
+ "title": "Segedínský guláš",
+ "subtitle": "Vepřová plec s kysaným zelím a smetanou. Druhý den ještě lepší.",
+ "category": "Hlavní jídlo",
+ "time": 105,
+ "servings": 6,
+ "equipment": [
+  "hrnec"
+ ],
+ "tags": [
+  "veprove",
+  "dvakrat",
+  "jedno-nadobi"
+ ],
+ "key": "Papriku přidej mimo plotnu, půl minuty míchej a hned zalij vodou. Spálená paprika zhořkne a nejde to spravit.",
+ "ingredients": [
+  {
+   "n": "vepřová plec (nebo krkovice)",
+   "a": 1000,
+   "u": "g"
+  },
+  {
+   "n": "kysané zelí",
+   "a": 500,
+   "u": "g"
+  },
+  {
+   "n": "větší cibule",
+   "a": 3,
+   "u": "ks"
+  },
+  {
+   "n": "sádlo nebo olej",
+   "a": 2,
+   "u": "tbsp"
+  },
+  {
+   "n": "sladká mletá paprika",
+   "a": 2,
+   "u": "tbsp"
+  },
+  {
+   "n": "kmín celý",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "sůl",
+   "a": 1.5,
+   "u": "tsp"
+  },
+  {
+   "n": "mletý pepř",
+   "a": 0.5,
+   "u": "tsp"
+  },
+  {
+   "n": "bobkový list",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "voda",
+   "a": 500,
+   "u": "ml"
+  },
+  {
+   "n": "smetana ke šlehání",
+   "a": 200,
+   "u": "ml"
+  },
+  {
+   "n": "bezlepková hladká mouka",
+   "a": 2,
+   "u": "tbsp"
+  },
+  {
+   "n": "cukr (podle chuti)",
+   "a": 1,
+   "u": "tsp"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Příprava",
+   "d": "Maso nakrájej na kostky asi 3 cm, cibuli nadrobno. Zelí sceď (nálev schovej), ochutnej a překroj nožem, ať nejsou dlouhé nitě.",
+   "i": [
+    0,
+    2,
+    1
+   ]
+  },
+  {
+   "t": "Cibule",
+   "d": "V hrnci rozehřej sádlo a cibuli osmahni dozlatova.",
+   "s": 480,
+   "i": [
+    3,
+    2
+   ]
+  },
+  {
+   "t": "Maso",
+   "d": "Přidej maso, sůl, pepř a kmín a za míchání nech maso ze všech stran zatáhnout.",
+   "s": 300,
+   "i": [
+    0,
+    6,
+    7,
+    5
+   ]
+  },
+  {
+   "t": "Paprika",
+   "d": "Stáhni hrnec z plotny, vsyp papriku, půl minuty míchej a hned zalij vodou.",
+   "key": true,
+   "i": [
+    4,
+    9
+   ]
+  },
+  {
+   "t": "Dušení",
+   "d": "Přidej bobkový list, vrať na plotnu a duš pod pokličkou na mírném stupni. Občas zamíchej.",
+   "s": 2700,
+   "i": [
+    8
+   ]
+  },
+  {
+   "t": "Zelí",
+   "d": "Přidej zelí a duš dál pod pokličkou, až je maso úplně měkké.",
+   "s": 1800,
+   "i": [
+    1
+   ]
+  },
+  {
+   "t": "Zahuštění",
+   "d": "Smetanu rozšlehej s moukou dohladka, vlij do guláše a za občasného míchání provař.",
+   "s": 600,
+   "i": [
+    10,
+    11
+   ]
+  },
+  {
+   "t": "Dochucení",
+   "d": "Vylov bobkový list. Ochutnej, dosol a kyselost srovnej cukrem. Když je málo kyselý, přilij trochu nálevu ze zelí.",
+   "i": [
+    8,
+    12
+   ]
+  }
+ ],
+ "tips": [
+  "Hodně kyselé zelí krátce propláchni vodou, pro Aničku bude guláš jemnější.",
+  "V papiňáku: po paprice a vodě přidej rovnou i zelí, 25 minut pod tlakem, pak zahusti smetanou.",
+  "Sklokeramika drží teplo, při dušení stáhni dřív, než se zdá potřeba.",
+  "Příloha: bezlepkový knedlík, brambory nebo rýže.",
+  "Druhý den je lepší a dá se dobře zamrazit.",
+  "Hrnec po dojedení hned zalij vodou."
+ ],
+ "source": "chat 13. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-11-13",
+ "history": []
+},
+{
+ "id": "kureci-vyvar-zaludek",
+ "title": "Kuřecí vývar pro nemocný žaludek",
+ "subtitle": "Čistý odtučněný vývar z papiňáku s rýží a mrkví. Šetrné jídlo při nemoci.",
+ "category": "Polévka",
+ "time": 75,
+ "servings": 4,
+ "equipment": [
+  "papinak",
+  "hrnec"
+ ],
+ "tags": [
+  "polevka",
+  "setrne",
+  "papinak"
+ ],
+ "key": "Vývar po scezení odtučni. Tuk nemocný žaludek dráždí nejvíc.",
+ "ingredients": [
+  {
+   "n": "kuřecí stehna (klidně zmražená)",
+   "a": 4,
+   "u": "ks"
+  },
+  {
+   "n": "studená voda",
+   "a": 2000,
+   "u": "ml"
+  },
+  {
+   "n": "mrkve",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "petržel (kořen)",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "celer",
+   "a": 50,
+   "u": "g"
+  },
+  {
+   "n": "cibule, překrojená i se slupkou",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "sůl",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "kuličky pepře",
+   "a": 5,
+   "u": "ks"
+  },
+  {
+   "n": "bobkové listy",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "rýže (nebo bezlepkové nudle)",
+   "a": 100,
+   "u": "g"
+  },
+  {
+   "n": "nasekaná petrželka (nepovinné)",
+   "a": 1,
+   "u": "tbsp"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Vše do hrnce",
+   "d": "Do papiňáku dej stehna, očištěnou zeleninu vcelku, cibuli, sůl, pepř a bobkový list a zalij studenou vodou.",
+   "i": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    1
+   ]
+  },
+  {
+   "t": "Sebrat pěnu",
+   "d": "Bez poklice přiveď pomalu k varu a lžící sbírej pěnu, dokud se tvoří. Vývar pak bude čistý.",
+   "s": 900
+  },
+  {
+   "t": "Vařit pod tlakem",
+   "d": "Zavři papiňák, natlakuj a po syčení ventilu stáhni plotnu na ⅓ výkonu.",
+   "s": 1800
+  },
+  {
+   "t": "Nechat odtlakovat",
+   "d": "Vypni plotnu a nech tlak klesnout sám.",
+   "s": 600
+  },
+  {
+   "t": "Uvařit rýži zvlášť",
+   "d": "Mezitím uvař v hrnci rýži doměkka v osolené vodě a sceď ji. Ve vývaru by ho zakalila a nasála.",
+   "s": 900,
+   "i": [
+    9
+   ]
+  },
+  {
+   "t": "Scedit a odtučnit",
+   "d": "Vývar přeceď přes jemné sítko. Tuk z hladiny seber lžící nebo přilož papírovou utěrku. Když je čas, vývar zchlaď, tuk ztuhne a sundáš ho celý.",
+   "key": true
+  },
+  {
+   "t": "Dokončit",
+   "d": "Maso ober od kůže a kostí a natrhej na kousky, mrkev nakrájej na kolečka. Do misky dej rýži, maso a mrkev, zalij horkým vývarem a posyp petrželkou.",
+   "i": [
+    0,
+    2,
+    9,
+    10
+   ]
+  }
+ ],
+ "tips": [
+  "Bez papiňáku vař v hrnci 1,5 hodiny na mírném stupni, jen aby se hladina lehce chvěla.",
+  "V lednici vydrží 3 dny, dá se zamrazit po porcích.",
+  "Když nemocný skoro nejí, dávej jen teplý vývar po doušcích, bez masa a rýže.",
+  "Papiňák po vylití hned vypláchni, těsnění zvlášť."
+ ],
+ "source": "chat 2. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-11-13",
  "history": []
 }
 ];

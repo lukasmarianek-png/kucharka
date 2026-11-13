@@ -277,6 +277,10 @@ const FILTERS = [
   ['trouba', 'Trouba', r => r.equipment.includes('trouba')]
 ];
 let filter = store.get('filter', 'vse'), query = '';
+/* hledání bez ohledu na háčky, čárky a velikost písmen: „cesnek“ najde „česnek“ */
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const hayCache = {};
+const hay = r => hayCache[r.id] || (hayCache[r.id] = norm([r.title, r.subtitle, r.category, ...(r.tags || []), ...r.ingredients.map(i => i.n)].join(' ')));
 const SORTS = [['vareni', 'Nejčastěji vařené'], ['nove', 'Nejnovější'], ['abc', 'Podle abecedy']];
 let sortBy = store.get('sort', 'vareni');
 function sortList(list) {
@@ -303,8 +307,8 @@ function card(r) {
 
 function viewHome() {
   const f = FILTERS.find(x => x[0] === filter) || FILTERS[0];
-  const q = query.trim().toLowerCase();
-  const list = sortList(R.filter(f[2]).filter(r => !q || (r.title + ' ' + r.subtitle + ' ' + r.ingredients.map(i => i.n).join(' ')).toLowerCase().includes(q)));
+  const words = norm(query).split(/\s+/).filter(Boolean), q = words.length;
+  const list = sortList(R.filter(f[2]).filter(r => words.every(w => hay(r).includes(w))));
   const recent = [...R].sort((a, b) => (b.updated || '').localeCompare(a.updated || ''))[0];
   const showFeature = filter === 'vse' && !q;
   app.innerHTML = `<div class="wrap">
@@ -361,7 +365,7 @@ function viewRecipe(id) {
     <div class="hero">${photoHTML(r)}<div class="shade"></div>
       <div class="hero-bar"><a class="round" href="#/" aria-label="Zpět">${ico('back')}</a>
         <button class="round" id="photoBtn" aria-label="Vlastní fotka">${ico('camera')}</button></div>
-      ${photoCache[id] ? '<div class="credit">Tvoje fotka</div>' : r.photo && r.photo.page ? `<div class="credit">Ilustrační foto: <a href="${esc(r.photo.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></div>` : ''}
+      ${hasOwnPhoto(id) ? '<div class="credit">Vaše fotka</div>' : r.photo && r.photo.credit ? `<div class="credit">${esc(r.photo.credit)}</div>` : r.photo && r.photo.page ? `<div class="credit">Ilustrační foto: <a href="${esc(r.photo.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></div>` : ''}
     </div>
     <div class="d-head"><div class="cat">${esc(r.category)}${r.kidsLiked ? ' · hit u dětí' : ''}</div>
       <h1>${esc(r.title)}</h1><p>${esc(r.subtitle)}</p>
@@ -624,14 +628,19 @@ try { stripNetlify(document); new MutationObserver(() => stripNetlify(document))
 
 /* ---------- boot ---------- */
 applyTheme();
-Promise.all([loadOwnPhotos(), loadRemote()]).then(() => {
+/* appka se vykreslí hned z uložených dat; sdílený stav ze serveru se doplní, až dorazí */
+const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') || !$('#sheet').hidden;
+loadOwnPhotos().then(() => {
   render();
-  // fotky uložené dřív jen v telefonu nahrát na server, ať je vidí všichni
-  if (remoteOk) Object.keys(photoCache).filter(id => !remote.photos[id]).forEach(id =>
-    uploadPhoto(id, photoCache[id]).then(() => { delete photoCache[id]; idb.del(id); }).catch(() => {}));
   const newOnes = seen ? R.filter(r => isNew(r) || isUpdated(r)) : [];
   if (newOnes.length) toast(newOnes.length === 1 ? `Nové v kuchařce: ${newOnes[0].title}` : `${newOnes.length} nových nebo upravených receptů`);
   if (!seen) markSeen(); else setTimeout(markSeen, 4000);
   flush();
+  return loadRemote();
+}).then(() => {
+  if (remoteOk && !typing() && !location.hash.startsWith('#/vareni')) render(true);
+  // fotky uložené dřív jen v telefonu nahrát na server, ať je vidí všichni
+  if (remoteOk) Object.keys(photoCache).filter(id => !remote.photos[id]).forEach(id =>
+    uploadPhoto(id, photoCache[id]).then(() => { delete photoCache[id]; idb.del(id); }).catch(() => {}));
 });
 })();
