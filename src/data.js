@@ -3,7 +3,7 @@
    Jednotky: g, ml, tbsp, tsp, ks, nebo vlastní text. a:0 = "podle chuti".
    Kroky: i = suroviny použité v kroku (index do ingredients, nebo [index, podíl]). */
 
-window.APP_VERSION = '2026-11-13.1';
+window.APP_VERSION = '2026-12-12.1';
 
 window.KITCHEN = {
  "intro": "Plně vybavená kuchyně. Recepty píšu přímo na tohle vybavení — když něco přibude nebo se něco chová jinak, napiš mi to a doplním.",
@@ -73,6 +73,12 @@ window.KITCHEN = {
    "name": "Titanová pánev 24 cm",
    "group": "Pánve a hrnce",
    "note": "Nepřilnavá — vejce, lívance (3–4 najednou)."
+  },
+  {
+   "id": "panev28",
+   "name": "Nerezová pánev Tescoma SteelCRAFT 28 cm",
+   "group": "Pánve a hrnce",
+   "note": "Nerez: nejdřív rozpálit nasucho (kapka vody po dně tančí), pak stáhnout, přidat tuk a až potom jídlo. Do trouby i na kovové nářadí. Bramboráky max. 2 najednou. Na tortillu je moc velká (tam 24 cm)."
   },
   {
    "id": "wok",
@@ -280,6 +286,11 @@ window.RECIPES = [
   {
    "who": "Lukáš",
    "date": "2026-11-01",
+   "text": "Uvařeno, povedlo se."
+  },
+  {
+   "who": "Lukáš",
+   "date": "2026-11-30",
    "text": "Uvařeno, povedlo se."
   }
  ],
@@ -2140,6 +2151,11 @@ window.RECIPES = [
    "who": "Lukáš",
    "date": "2026-11-07",
    "text": "Rýže v rýžovaru, ne v papiňáku."
+  },
+  {
+   "who": "Lukáš",
+   "date": "2026-11-20",
+   "text": "Uvařeno, povedlo se."
   }
  ],
  "version": 5,
@@ -2436,13 +2452,18 @@ window.RECIPES = [
   },
   {
    "t": "Odpočinek těsta",
-   "d": "Nech těsto stát, mouka nasaje tekutinu.",
+   "d": "Nech těsto v míse 10 minut stát, mouka nasaje tekutinu a těsto zhoustne.",
    "s": 600
   },
   {
-   "t": "Pečení",
-   "d": "Nalij do formy a uhlaď. Peč 55–65 minut, po 35 minutách přikryj alobalem. Hotovo, když špejle vyjde suchá.",
-   "s": 3600
+   "t": "Pečení, první část",
+   "d": "Těsto nalij do formy a uhlaď. Peč na 175 °C prvních 35 minut.",
+   "s": 2100
+  },
+  {
+   "t": "Přikrýt a dopéct",
+   "d": "Formu přikryj alobalem, ať vršek nezhnědne moc, a peč dalších 20–30 minut (celkem 55–65). Hotovo, když špejle vyjde suchá. Kontroluj od 20. minuty.",
+   "s": 1200
   },
   {
    "t": "Chladnutí",
@@ -2461,16 +2482,26 @@ window.RECIPES = [
    "who": "Lukáš",
    "date": "2026-11-04",
    "text": "Uvařeno, povedlo se."
+  },
+  {
+   "who": "Lukáš",
+   "date": "2026-11-16",
+   "text": "Chyběl timer na pečení 55–65 minut a jak dlouho nechat těsto odpočinout. Zapracováno: časovače u odpočinku a obou částí pečení."
   }
  ],
- "version": 2,
- "updated": "2026-10-23",
+ "version": 3,
+ "updated": "2026-12-12",
  "source": "chat 10. 10. 2026",
  "history": [
   {
    "v": 2,
    "date": "2026-10-23",
    "text": "Kroky doplněny o množství surovin a chybějící mezikroky (vrácení masa, krájení apod.)."
+  },
+  {
+   "v": 3,
+   "date": "2026-12-12",
+   "text": "Pečení rozdělené na dvě části s časovači (35 min + 20–30 min pod alobalem), odpočinek těsta 10 min s časovačem."
   }
  ]
 },
@@ -5291,12 +5322,12 @@ window.RECIPES = [
 {
  "id": "segedinsky-gulas",
  "title": "Segedínský guláš",
- "subtitle": "Vepřová plec s kysaným zelím a smetanou. Druhý den ještě lepší.",
+ "subtitle": "Vepřová plec s kysaným zelím a smetanou v papiňáku. Druhý den ještě lepší.",
  "category": "Hlavní jídlo",
- "time": 105,
+ "time": 90,
  "servings": 6,
  "equipment": [
-  "hrnec"
+  "papinak"
  ],
  "tags": [
   "veprove",
@@ -5352,7 +5383,7 @@ window.RECIPES = [
   },
   {
    "n": "voda",
-   "a": 500,
+   "a": 300,
    "u": "ml"
   },
   {
@@ -5383,7 +5414,7 @@ window.RECIPES = [
   },
   {
    "t": "Cibule",
-   "d": "V hrnci rozehřej sádlo a cibuli osmahni dozlatova.",
+   "d": "V papiňáku bez poklice rozehřej sádlo a cibuli osmahni dozlatova.",
    "s": 480,
    "i": [
     3,
@@ -5403,7 +5434,7 @@ window.RECIPES = [
   },
   {
    "t": "Paprika",
-   "d": "Stáhni hrnec z plotny, vsyp papriku, půl minuty míchej a hned zalij vodou.",
+   "d": "Stáhni papiňák z plotny, vsyp papriku, půl minuty míchej a hned zalij vodou. Seškrábni případné připečeniny ode dna, ať se v tlaku nepřipálí.",
    "key": true,
    "i": [
     4,
@@ -5411,25 +5442,27 @@ window.RECIPES = [
    ]
   },
   {
-   "t": "Dušení",
-   "d": "Přidej bobkový list, vrať na plotnu a duš pod pokličkou na mírném stupni. Občas zamíchej.",
-   "s": 2700,
+   "t": "Zelí a bobkový list",
+   "d": "Na maso dej bobkový list a navrch zelí. Už nemíchej, zelí ať leží nahoře.",
    "i": [
-    8
-   ]
-  },
-  {
-   "t": "Zelí",
-   "d": "Přidej zelí a duš dál pod pokličkou, až je maso úplně měkké.",
-   "s": 1800,
-   "i": [
+    8,
     1
    ]
   },
   {
+   "t": "Pod tlakem",
+   "d": "Zavři papiňák a na plný výkon ho natlakuj. Jakmile se natlakuje, stáhni plotnu na ⅓ výkonu a počítej 30 minut.",
+   "s": 1800
+  },
+  {
+   "t": "Odpadnutí tlaku",
+   "d": "Odstav z plotny a nech tlak 10 minut klesat sám, pak zbytek opatrně vypusť a otevři.",
+   "s": 600
+  },
+  {
    "t": "Zahuštění",
-   "d": "Smetanu rozšlehej s moukou dohladka, vlij do guláše a za občasného míchání provař.",
-   "s": 600,
+   "d": "Smetanu rozšlehej s moukou dohladka, vlij do guláše a za občasného míchání provař bez poklice.",
+   "s": 480,
    "i": [
     10,
     11
@@ -5446,17 +5479,35 @@ window.RECIPES = [
  ],
  "tips": [
   "Hodně kyselé zelí krátce propláchni vodou, pro Aničku bude guláš jemnější.",
-  "V papiňáku: po paprice a vodě přidej rovnou i zelí, 25 minut pod tlakem, pak zahusti smetanou.",
-  "Sklokeramika drží teplo, při dušení stáhni dřív, než se zdá potřeba.",
+  "Vody je v papiňáku míň než v hrnci, protože se nevypařuje. Kdyby byl hotový guláš řídký, provař ho bez poklice o pár minut déle.",
+  "Bez papiňáku: po paprice a vodě duš v hrnci pod pokličkou 45 minut, pak přidej zelí a duš dalších 30 minut do měkka, pak pokračuj zahuštěním.",
+  "Sklokeramika drží teplo, po natlakování stáhni plotnu hned.",
   "Příloha: bezlepkový knedlík, brambory nebo rýže.",
   "Druhý den je lepší a dá se dobře zamrazit.",
-  "Hrnec po dojedení hned zalij vodou."
+  "Papiňák po vylití hned vypláchni, těsnění zvlášť."
  ],
  "source": "chat 13. 11. 2026",
- "notes": [],
- "version": 1,
- "updated": "2026-11-13",
- "history": []
+ "notes": [
+  {
+   "who": "Lukáš",
+   "date": "2026-11-13",
+   "text": "Primárně nastavit na papiňák."
+  },
+  {
+   "who": "Lukáš",
+   "date": "2026-11-13",
+   "text": "Uvařeno, povedlo se."
+  }
+ ],
+ "version": 2,
+ "updated": "2026-12-12",
+ "history": [
+  {
+   "v": 2,
+   "date": "2026-12-12",
+   "text": "Hlavní postup je v papiňáku (30 min pod tlakem, vody 300 ml). Klasický postup v hrnci zůstal v tipech."
+  }
+ ]
 },
 {
  "id": "kureci-vyvar-zaludek",
@@ -5597,6 +5648,973 @@ window.RECIPES = [
  "notes": [],
  "version": 1,
  "updated": "2026-11-13",
+ "history": []
+},
+{
+ "id": "beef-stroganoff",
+ "title": "Beef stroganoff",
+ "subtitle": "Hovězí nudličky se žampiony ve smetanové omáčce. Na rýži za půl hodiny.",
+ "category": "Hlavní jídlo",
+ "time": 30,
+ "servings": 4,
+ "equipment": [
+  "panev28",
+  "ryzovar"
+ ],
+ "tags": [
+  "hovezi",
+  "stroganov",
+  "rychle",
+  "ryze",
+  "dvakrat"
+ ],
+ "key": "Maso opékej po dávkách a ve smetaně ho jen 2 minuty prohřej. Vařením by ztvrdlo.",
+ "ingredients": [
+  {
+   "n": "hovězí svíčková nebo roštěnec",
+   "a": 500,
+   "u": "g"
+  },
+  {
+   "n": "žampiony",
+   "a": 250,
+   "u": "g"
+  },
+  {
+   "n": "větší cibule",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "bezlepková hladká mouka",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "rajčatový protlak",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "sladká mletá paprika",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "hořčice (bezlepková)",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "bezlepkový worcester",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "hovězí vývar (bezlepková kostka)",
+   "a": 200,
+   "u": "ml"
+  },
+  {
+   "n": "zakysaná smetana",
+   "a": 150,
+   "u": "ml"
+  },
+  {
+   "n": "olej",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "máslo",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "sůl",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "mletý pepř",
+   "a": 0.5,
+   "u": "tsp"
+  },
+  {
+   "n": "rýže (příloha)",
+   "a": 250,
+   "u": "g"
+  },
+  {
+   "n": "kyselá okurka k servírování (nepovinné)",
+   "a": 2,
+   "u": "ks"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Příprava",
+   "d": "Maso nakrájej proti vláknům na nudličky silné cca 1 cm, osol, opepři a promíchej s moukou. Žampiony nakrájej na plátky, cibuli na tenké půlkolečka.",
+   "i": [
+    0,
+    3,
+    [
+     12,
+     0.5
+    ],
+    [
+     13,
+     0.5
+    ],
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Rýže",
+   "d": "Dej vařit rýži, ať je hotová zároveň s omáčkou.",
+   "i": [
+    14
+   ]
+  },
+  {
+   "t": "Maso",
+   "d": "Velkou pánev pořádně rozpal, dej olej a maso opékej po dávkách po 1–2 minutách, aby se nedusilo. Hotové dej na talíř.",
+   "s": 120,
+   "key": true,
+   "i": [
+    10
+   ]
+  },
+  {
+   "t": "Cibule a žampiony",
+   "d": "Na stejné pánvi rozpusť máslo, 3 minuty smaž cibuli, pak přidej žampiony a smaž dalších 5–6 minut, až zhnědnou a odpaří se voda.",
+   "s": 540,
+   "i": [
+    11,
+    2,
+    1
+   ]
+  },
+  {
+   "t": "Protlak a paprika",
+   "d": "Přidej protlak a papriku a za stálého míchání smaž 1 minutu na mírném ohni.",
+   "s": 60,
+   "i": [
+    4,
+    5
+   ]
+  },
+  {
+   "t": "Omáčka",
+   "d": "Zalij vývarem, přidej worcester a hořčici a 3 minuty povař, ať se omáčka trochu zredukuje.",
+   "s": 180,
+   "i": [
+    8,
+    7,
+    6
+   ]
+  },
+  {
+   "t": "Smetana a maso",
+   "d": "Přidej smetanu a vrať maso z talíře i se šťávou, která vytekla. Jen 2 minuty prohřej, nevař.",
+   "s": 120,
+   "i": [
+    9,
+    0
+   ]
+  },
+  {
+   "t": "Dochucení a servírování",
+   "d": "Dochuť solí a pepřem. Podávej na rýži, na talíři může být kyselá okurka.",
+   "i": [
+    [
+     12,
+     0.5
+    ],
+    [
+     13,
+     0.5
+    ],
+    14,
+    15
+   ]
+  }
+ ],
+ "tips": [
+  "Svíčková nebo roštěnec jsou hotové za pár minut. Levnější maso z kýty nejdřív duš ve vývaru: v papiňáku cca 20 minut, v hrnci 40 minut. Smetanu a žampiony přidej až potom.",
+  "Pro Aničku odeber porci omáčky před přidáním hořčice. Okurku nech stranou, žampiony nakrájej jemněji.",
+  "Na kilo masa množství všech surovin zdvojnásob a maso opékej ve třech dávkách.",
+  "Zbytky druhý den ohřívej pomalu s trochou vody nebo vývaru, maso tak zůstane měkké.",
+  "Příloha může být i bramborová kaše nebo bezlepkové těstoviny."
+ ],
+ "source": "chat 11. 12. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-12-12",
+ "history": []
+},
+{
+ "id": "bramboraky",
+ "title": "Bezlepkové bramboráky",
+ "subtitle": "Tenké, křupavé, na rozpálené nerezové pánvi. Asi 14 kusů.",
+ "category": "Hlavní jídlo",
+ "time": 60,
+ "servings": 4,
+ "servingsLabel": "porcí (14 ks)",
+ "equipment": [
+  "panev28",
+  "trouba"
+ ],
+ "tags": [
+  "bezmasa"
+ ],
+ "key": "Brambory nastrouhej najemno, vymačkej a škrob vrať do těsta. Na rozpálené pánvi smaž jen 2 kusy najednou, 2,5 minuty z každé strany.",
+ "ingredients": [
+  {
+   "n": "brambory (varný typ B nebo C)",
+   "a": 1000,
+   "u": "g"
+  },
+  {
+   "n": "vejce",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "bezlepková hladká mouka",
+   "a": 100,
+   "u": "g"
+  },
+  {
+   "n": "horké mléko",
+   "a": 100,
+   "u": "ml"
+  },
+  {
+   "n": "stroužky česneku",
+   "a": 4,
+   "u": "ks"
+  },
+  {
+   "n": "majoránka",
+   "a": 2,
+   "u": "tsp"
+  },
+  {
+   "n": "sůl",
+   "a": 1.5,
+   "u": "tsp"
+  },
+  {
+   "n": "mletý pepř",
+   "a": 0.25,
+   "u": "tsp"
+  },
+  {
+   "n": "olej nebo sádlo na smažení",
+   "a": 150,
+   "u": "ml"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Nastrouhat",
+   "d": "Oloupané brambory nastrouhej najemno (struhadlo nebo jemný kotouč v robotu).",
+   "i": [
+    0
+   ]
+  },
+  {
+   "t": "Vymačkat",
+   "d": "Nech brambory chvíli v sítu nad miskou a pořádně vymačkej vodu. Vodu opatrně slij a usazený škrob na dně vrať do brambor.",
+   "s": 300,
+   "i": []
+  },
+  {
+   "t": "Spařit",
+   "d": "Přilij horké mléko a promíchej, brambory pak nezhnědnou.",
+   "i": [
+    3
+   ]
+  },
+  {
+   "t": "Zamíchat těsto",
+   "d": "Přidej vejce, mouku, prolisovaný česnek, majoránku, sůl a pepř a promíchej.",
+   "i": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "Rozpálit pánev",
+   "d": "Velkou nerezovou pánev rozpal nasucho, až kapka vody po dně tančí. Pak trochu stáhni, přidej vrstvu tuku a chvilku ho nech rozehřát. Troubu předehřej na 100 °C.",
+   "s": 180,
+   "i": [
+    [
+     8,
+     0.3
+    ]
+   ]
+  },
+  {
+   "t": "Smažit první stranu",
+   "d": "Dej na pánev max. 2 placky (naběračka těsta, roztáhni natenko) a smaž 2,5 minuty. V půlce doby je pootoč po směru hodinových ručiček, ať se propečou i po stranách. Neposouvej je, dokud se samy neuvolní.",
+   "s": 150,
+   "key": true,
+   "i": [
+    [
+     8,
+     0.3
+    ]
+   ]
+  },
+  {
+   "t": "Otočit a dosmažit",
+   "d": "Obrať a smaž druhou stranu také 2,5 minuty do zlatova.",
+   "s": 150
+  },
+  {
+   "t": "Odkapat a držet v teple",
+   "d": "Hotové dej na mřížku s papírovou utěrkou pod ní, nebo na plech s pečicím papírem do trouby na 100 °C. Mezi dávkami promíchej těsto (škrob se usazuje), vytři z pánve spálené kousky a dolej tuk. Pokračuj do spotřebování těsta.",
+   "i": [
+    [
+     8,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "tips": [
+  "Strouhej najemno. Když těsto pustí vodu, jen promíchej a přidej lžíci mouky.",
+  "Pro Aničku odeber část těsta do zvláštní misky před přidáním česneku a pepře.",
+  "Pánev musí být opravdu rozpálená, jinak se placky přichytí. Nerez rozpal nasucho a až potom přidej tuk.",
+  "Po tréninku přidej k bramborákům uzené maso nebo vejce na bílkoviny.",
+  "Struhadlo a robot opláchni hned, zaschlý škrob drží.",
+  "Hotové bramboráky nedávej na sebe. Na mřížce zůstanou křupavé."
+ ],
+ "source": "chat 28. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-12-12",
+ "history": []
+},
+{
+ "id": "vejce-do-skla",
+ "title": "Vejce do skla",
+ "subtitle": "Vejce vařená naměkko s máslem a pažitkou ve sklenici. Za 10 minut.",
+ "category": "Svačina",
+ "time": 10,
+ "servings": 1,
+ "equipment": [
+  "hrnec"
+ ],
+ "tags": [
+  "rychle",
+  "bezmasa"
+ ],
+ "key": "Čas je všechno: 6 minut od vložení do vroucí vody dá krémový žloutek (u vajec XL přidej asi 30 sekund).",
+ "ingredients": [
+  {
+   "n": "vejce (M/L, z lednice)",
+   "a": 2,
+   "u": "ks"
+  },
+  {
+   "n": "máslo",
+   "a": 0.5,
+   "u": "tbsp"
+  },
+  {
+   "n": "sůl",
+   "a": 0.25,
+   "u": "tsp"
+  },
+  {
+   "n": "mletý pepř (volitelně)",
+   "a": 0,
+   "u": "špetka"
+  },
+  {
+   "n": "pažitka",
+   "a": 1,
+   "u": "tbsp"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Voda",
+   "d": "V hrnci přiveď k varu tolik vody, aby vejce byla celá ponořená.",
+   "i": []
+  },
+  {
+   "t": "Vaření",
+   "d": "Vejce opatrně vlož lžící do vroucí vody a vař 6 minut na mírném varu.",
+   "s": 360,
+   "key": true,
+   "i": [
+    0
+   ]
+  },
+  {
+   "t": "Zchlazení",
+   "d": "Vejce slij a nech asi 30 sekund pod studenou vodou. Mezitím nahřej skleničku horkou vodou z konvice a vodu vylij.",
+   "s": 30
+  },
+  {
+   "t": "Loupání",
+   "d": "Naklepej celou skořápku a oloupej pod tenkým proudem vody.",
+   "i": []
+  },
+  {
+   "t": "Do skla",
+   "d": "Do nahřáté skleničky dej máslo a vejce, rozkroj lžičkou, osol, opepři a posyp pažitkou. Hned podávej.",
+   "i": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "tips": [
+  "5 minut je hodně tekuté, 6 minut krémový žloutek, 7 minut skoro tuhý. Platí pro velikost M/L rovnou z lednice.",
+  "Skleničku nahřej horkou vodou, vejce nevystydne.",
+  "K tomu opečený bezlepkový chleba. Víc bílkovin: přidej 3. vejce nebo plátek šunky (zkontroluj, že je bez lepku).",
+  "Pro Aničku bez pepře a pažitky."
+ ],
+ "source": "chat 28. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-12-12",
+ "history": []
+},
+{
+ "id": "rizky",
+ "title": "Kuřecí a vepřové řízky",
+ "subtitle": "Bezlepkové řízky z krkovice a kuřecích prsou, smažené na pánvi.",
+ "category": "Hlavní jídlo",
+ "time": 45,
+ "servings": 4,
+ "equipment": [
+  "panev28",
+  "trouba",
+  "plech"
+ ],
+ "tags": [
+  "kure",
+  "veprove",
+  "dvakrat"
+ ],
+ "key": "Maso osol 10 minut před obalením a obalené kousky nech 5 minut usadit. Obal se pak při smažení netrhá.",
+ "ingredients": [
+  {
+   "n": "vepřová krkovice, plátky",
+   "a": 500,
+   "u": "g"
+  },
+  {
+   "n": "kuřecí prsa",
+   "a": 600,
+   "u": "g"
+  },
+  {
+   "n": "bezlepková hladká mouka",
+   "a": 100,
+   "u": "g"
+  },
+  {
+   "n": "vejce",
+   "a": 4,
+   "u": "ks"
+  },
+  {
+   "n": "kukuřičná strouhanka (bezlepková)",
+   "a": 200,
+   "u": "g"
+  },
+  {
+   "n": "sůl",
+   "a": 2.5,
+   "u": "tsp"
+  },
+  {
+   "n": "mletý pepř",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "řepkový nebo slunečnicový olej",
+   "a": 12,
+   "u": "tbsp"
+  },
+  {
+   "n": "citron k podávání",
+   "a": 1,
+   "u": "ks"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Naklepat maso",
+   "d": "Krkovici nařež na plátky cca 1 cm a naklepej na 5–6 mm, na okrajích u tuku párkrát nařízni. Kuřecí prsa rozkroj podélně na tenčí plátky a naklepej na cca 1 cm. Klepej přes fólii nebo pytlík.",
+   "i": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": "Osolit a nechat odpočinout",
+   "d": "Maso osol z obou stran (pepř až na talíři). Mezitím předehřej troubu na 90 °C a na plech dej pečicí papír s roštem.",
+   "s": 600,
+   "i": [
+    [
+     5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "t": "Obalovací linka",
+   "d": "Postav tři talíře za sebou: mouka, vejce rozšlehaná s ½ tsp soli, strouhanka. Na konec dej plech s pečicím papírem na obalené kousky.",
+   "i": [
+    2,
+    3,
+    [
+     5,
+     0.2
+    ],
+    4
+   ]
+  },
+  {
+   "t": "Obalit a nechat usadit",
+   "d": "Maso nejdřív obal v mouce a otřep přebytek, pak ve vejci a nakonec ve strouhance, kterou pořádně přitlač. Obalené kousky nech 5 minut.",
+   "s": 300
+  },
+  {
+   "t": "Smažit první stranu",
+   "d": "Na velké pánvi rozehřej olej (hladina cca 5 mm) na středně vysokou, strouhanka v něm má hned živě zasyčet. Smaž po 2–3 kusech, ať olej neklesne. Kuřecí cca 3 minuty, vepřové o půl minuty déle.",
+   "s": 180,
+   "i": [
+    7
+   ]
+  },
+  {
+   "t": "Obrátit a dosmažit",
+   "d": "Otoč a smaž druhou stranu dozlatova. Kuřecí musí být uvnitř bílé bez růžové, vepřové s čirou šťávou.",
+   "s": 180
+  },
+  {
+   "t": "Odkapat a držet v teple",
+   "d": "Hotové řízky dej na rošt na plechu do trouby na 90 °C. Mezi várkami vyber z oleje spálené drobky a v případě potřeby dolij olej. Podávej s citronem a pepřem na talíři.",
+   "i": [
+    6,
+    8
+   ]
+  }
+ ],
+ "tips": [
+  "Extra panenský olivový olej na smažení nepoužívej, kouří a hořkne.",
+  "Kukuřičná strouhanka hnědne rychleji než klasická. Raději dej o minutu víc na střední než na maximum.",
+  "Bezlepkovou mouku vždy pořádně otřepej. Přebytek vytváří lepivou vrstvu a obal se loupe.",
+  "Kuřecí a vepřové syrové dávej na oddělené talíře a prkénka. Po obalování si hned umyj ruce.",
+  "Pro Aničku: kuřecí jen se solí, bez pepře, nakrájené na proužky.",
+  "Po smažení nech olej vychladnout a pánev vytři papírovou utěrkou, než ji dáš do myčky.",
+  "Zbytky druhý den: ohřej v horkovzdušné troubě na 180 °C asi 8 minut, aby zase zkřupaly. V mikrovlnce by obal změkl. Hodí se k bramborové kaši nebo do sendviče.",
+  "Méně oleje: obalené kousky postříkej olejem a peč v horkovzdušné troubě na 200 °C cca 12–15 minut, v půlce otoč. Obal je méně křupavý."
+ ],
+ "source": "chat 19. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-12-12",
+ "history": []
+},
+{
+ "id": "bramborova-kase-rychla",
+ "title": "Rychlá bramborová kaše",
+ "subtitle": "Jemná kaše z papiňáku za 25 minut. Příloha k řízkům, kuřeti nebo guláši.",
+ "category": "Příloha",
+ "time": 25,
+ "servings": 4,
+ "equipment": [
+  "papinak",
+  "mikrovlnka"
+ ],
+ "tags": [
+  "rychle",
+  "papinak",
+  "bezmasa"
+ ],
+ "key": "Kaši mačkej mačkadlem, nikdy ne mixérem. Z bramborového škrobu by byla lepivá guma. Mléko a máslo přidej teplé.",
+ "ingredients": [
+  {
+   "n": "brambory, moučné nebo polomoučné",
+   "a": 800,
+   "u": "g"
+  },
+  {
+   "n": "máslo",
+   "a": 60,
+   "u": "g"
+  },
+  {
+   "n": "mléko",
+   "a": 200,
+   "u": "ml"
+  },
+  {
+   "n": "sůl",
+   "a": 1.5,
+   "u": "tsp"
+  },
+  {
+   "n": "muškátový oříšek (volitelně)",
+   "a": 0.25,
+   "u": "tsp"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Nakrájet brambory",
+   "d": "Brambory oloupej a nakrájej na kostky cca 2 cm. Čím menší kousky, tím rychleji změknou. Dej je do papiňáku, zalij studenou vodou tak akorát, aby byly ponořené, a osol.",
+   "i": [
+    0,
+    [
+     3,
+     0.4
+    ]
+   ]
+  },
+  {
+   "t": "Uvařit do měkka",
+   "d": "Zavři papiňák, natlakuj ho a od natlakování vař 5 minut. Pak tlak vypusť a otevři.",
+   "s": 300
+  },
+  {
+   "t": "Scedit a odpařit",
+   "d": "Brambory dobře scedit, vrátit do prázdného horkého hrnce a nechat minutu odpařit, aby byla kaše hustá, ne vodová. Mezitím v mikrovlnce ohřej mléko s máslem (cca 1 minutu).",
+   "s": 60,
+   "i": [
+    2,
+    1
+   ]
+  },
+  {
+   "t": "Rozmačkat a dochutit",
+   "d": "Brambory rozmačkej mačkadlem, zalij teplým mlékem s máslem a zamíchej dohladka. Dochuť solí a muškátem, podle potřeby přidej trochu mléka na řidší konzistenci.",
+   "i": [
+    [
+     3,
+     0.6
+    ],
+    4
+   ]
+  }
+ ],
+ "tips": [
+  "Bez papiňáku brambory vař v hrnci na mírném ohni asi 12 minut, dokud se vidlička nezabodne bez odporu.",
+  "Mléko a máslo vždy teplé. Studené ochladí brambory a kaše je hrudkovitá.",
+  "Víc výživy: místo části mléka dej 2 lžíce zakysané smetany nebo kus bezlepkového tvarohu.",
+  "Zbylá kaše vydrží v lednici 2 dny. Ohřej ji v mikrovlnce s lžící mléka a promíchej."
+ ],
+ "source": "chat 19. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-12-12",
+ "history": []
+},
+{
+ "id": "spagety-rajcatovy-krem",
+ "title": "Špagety v rajčatovém krému s masem",
+ "subtitle": "Mleté hovězí s celými rajčaty, bazalkou a sýrem. Mírné, jedna pánev a hrnec.",
+ "category": "Hlavní jídlo",
+ "time": 40,
+ "servings": 4,
+ "equipment": [
+  "wok",
+  "hrnec"
+ ],
+ "tags": [
+  "testoviny",
+  "hovezi"
+ ],
+ "key": "Bezlepkové špagety uvař o minutu kratší dobu, než píše obal, a hned je promíchej s omáčkou. Voda z vaření omáčku pojí.",
+ "ingredients": [
+  {
+   "n": "bezlepkové špagety",
+   "a": 400,
+   "u": "g"
+  },
+  {
+   "n": "mleté hovězí maso",
+   "a": 500,
+   "u": "g"
+  },
+  {
+   "n": "zralá rajčata, celá",
+   "a": 5,
+   "u": "ks"
+  },
+  {
+   "n": "větší cibule",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "stroužky česneku",
+   "a": 3,
+   "u": "ks"
+  },
+  {
+   "n": "strouhaná mozzarella nebo eidam",
+   "a": 150,
+   "u": "g"
+  },
+  {
+   "n": "čerstvá bazalka (1 květináček)",
+   "a": 15,
+   "u": "g"
+  },
+  {
+   "n": "olej",
+   "a": 2,
+   "u": "tbsp"
+  },
+  {
+   "n": "sladká mletá paprika",
+   "a": 1,
+   "u": "tbsp"
+  },
+  {
+   "n": "sůl",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "mletý pepř",
+   "a": 0.5,
+   "u": "tsp"
+  },
+  {
+   "n": "voda z vaření těstovin",
+   "a": 100,
+   "u": "ml"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Příprava",
+   "d": "Cibuli nakrájej nadrobno, česnek prolisuj, sýr nastrouhej a bazalku natrhej. Rajčata jen omyj, nech celá.",
+   "i": [
+    3,
+    4,
+    5,
+    6,
+    2
+   ]
+  },
+  {
+   "t": "Cibule",
+   "d": "Ve větší pánvi s vysokým okrajem nebo ve woku rozehřej olej a na středním ohni restuj cibuli do sklovata.",
+   "s": 240,
+   "i": [
+    7,
+    3
+   ]
+  },
+  {
+   "t": "Rajčata a maso",
+   "d": "Doprostřed rozdrol mleté maso, kolem něj rozlož celá rajčata. Přikryj pokličkou a duš na středním ohni, až rajčata praskne a změknou. Mezitím dej vařit velký hrnec osolené vody.",
+   "s": 900,
+   "i": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Rozmačkat",
+   "d": "Sundej poklici, rajčata rozmačkej a rozetři vařečkou. Maso rozdrob a vše promíchej do hustší omáčky. Vař odkryté, až omáčka zhoustne.",
+   "s": 480
+  },
+  {
+   "t": "Těstoviny",
+   "d": "Do vroucí vody dej bezlepkové špagety a uvař je o minutu kratší dobu, než píše obal. Před sceděním odlij 100 ml vody z vaření.",
+   "s": 480,
+   "i": [
+    0,
+    11
+   ]
+  },
+  {
+   "t": "Dochutit, bazalka, sýr",
+   "d": "Do omáčky vmíchej česnek, sůl, pepř a sladkou papriku. Po minutě přidej bazalku a pak sýr. Míchej, až se sýr rozpustí a omáčka je krémová.",
+   "s": 180,
+   "i": [
+    4,
+    9,
+    10,
+    8,
+    6,
+    5
+   ]
+  },
+  {
+   "t": "Spojit",
+   "d": "Scezené špagety dej do pánve, přilij vodu z vaření a na mírném ohni dobře promíchej, aby se omáčka obalila. Podávej hned.",
+   "s": 120,
+   "i": [
+    11
+   ]
+  }
+ ],
+ "tips": [
+  "Pro 4 porce vychází půl kila masa, pro 8 porcí rovnou kilo.",
+  "Napoprvé vyšla omáčka řidší než ve videu, proto je tu delší odkryté vaření, míň vody z vaření a víc sýra na konec. Kdyby byla pořád řidší, vař odkryté o pár minut déle.",
+  "Pro Aničku dávej jen sladkou papriku a pepř klidně vynech. Pokud jí vadí kousky, omáčku před přidáním sýra projeď tyčovým mixérem.",
+  "Bezlepkové těstoviny nenechávej stát, hned je promíchej s omáčkou.",
+  "Pánev po vaření hned zalij horkou vodou, přisychající sýr se pak sám rozpustí.",
+  "Na meal prep uvař omáčku bez sýra a těstovin (do kroku Rozmačkat), zamraz po porcích a sýr s těstovinami dodělej při ohřevu.",
+  "Zbytky druhý den ohřej v mikrovlnce s lžící vody, omáčka přes noc zhoustne.",
+  "Čerstvá bazalka bývá v Penny, Tescu i Lidlu u bylinek, v zimě spíš v květináči. Bez ní dej sušenou bazalku nebo špetku oregana."
+ ],
+ "source": "chat 21. 11. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-12-12",
+ "history": []
+},
+{
+ "id": "zalivka-z-vypeku",
+ "title": "Máslovo-sójová zálivka z výpeku",
+ "subtitle": "Rychlá omáčka z pánve po steacích, ať rýže není suchá. Hotová za 5 minut.",
+ "category": "Omáčka",
+ "time": 5,
+ "servings": 4,
+ "equipment": [],
+ "tags": [
+  "rychle",
+  "ryze"
+ ],
+ "key": "Máslo zašlehej až mimo oheň. Zálivka zůstane hladká a lesklá.",
+ "ingredients": [
+  {
+   "n": "výpek z pánve po steacích",
+   "a": 0,
+   "u": "všechen"
+  },
+  {
+   "n": "bezlepkový vývar nebo voda",
+   "a": 200,
+   "u": "ml"
+  },
+  {
+   "n": "bezlepková sójovka",
+   "a": 2,
+   "u": "tbsp"
+  },
+  {
+   "n": "studené máslo",
+   "a": 25,
+   "u": "g"
+  },
+  {
+   "n": "med",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "kukuřičný škrob",
+   "a": 1,
+   "u": "tsp"
+  },
+  {
+   "n": "studená voda na škrob",
+   "a": 2,
+   "u": "tbsp"
+  },
+  {
+   "n": "stroužek česneku (volitelně)",
+   "a": 1,
+   "u": "ks"
+  },
+  {
+   "n": "citron (volitelně)",
+   "a": 0,
+   "u": "pár kapek"
+  }
+ ],
+ "steps": [
+  {
+   "t": "Steaky stranou",
+   "d": "Steaky dej na talíř a přikryj. Pokud je na pánvi moc tuku, část slij. Šťávu, která ze steaků vyteče na talíř, přilij později do zálivky.",
+   "i": [
+    0
+   ]
+  },
+  {
+   "t": "Česnek",
+   "d": "Na mírném ohni 30 sekund orestuj prolisovaný česnek.",
+   "s": 30,
+   "i": [
+    7
+   ]
+  },
+  {
+   "t": "Vývar",
+   "d": "Zalij vývarem a vařečkou seškrábni připečené kousky ode dna, v nich je nejvíc chuti.",
+   "i": [
+    1
+   ]
+  },
+  {
+   "t": "Med a sójovka",
+   "d": "Přidej med a 1 lžíci sójovky a nech 1–2 minuty probublat.",
+   "s": 90,
+   "i": [
+    4,
+    [
+     2,
+     0.5
+    ]
+   ]
+  },
+  {
+   "t": "Zahustit",
+   "d": "Škrob rozmíchej ve studené vodě, vmíchej do zálivky a vař asi 30 sekund do zhoustnutí.",
+   "s": 30,
+   "i": [
+    5,
+    6
+   ]
+  },
+  {
+   "t": "Máslo a dochucení",
+   "d": "Stáhni z ohně a zašlehej studené máslo. Přilij šťávu ze steaků z talíře, ochutnej a podle potřeby dolij sójovku nebo pár kapek citronu.",
+   "key": true,
+   "i": [
+    3,
+    [
+     2,
+     0.5
+    ],
+    8
+   ]
+  }
+ ],
+ "tips": [
+  "Když je výpek černý a hořký, vytři pánev a udělej zálivku jen z másla, vývaru a sójovky.",
+  "Pro Aničku nech zálivku jemnou, pepř nebo chilli si dospělí přidají na talíři.",
+  "Hodí se i na kuřecí prsa nebo řízky bez omáčky, na rýži i na brambory."
+ ],
+ "source": "chat 4. 12. 2026",
+ "notes": [],
+ "version": 1,
+ "updated": "2026-12-12",
  "history": []
 }
 ];
